@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-025011-6B68-MinimumAbelianCayleyHostOrderForCubicTreeFamily",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the minimum abelian Cayley host order $\\eta(G_T)$ for every tree $T$ in Proposition 4.19. Give an explicit formula or an exact procedure that yields an integer $m(T)$ from $T$. For each admissible $T$, show that some finite abelian Cayley host of order $m(T)$ contains $G_T$ as an induced subgraph, and that every finite abelian Cayley host of $G_T$ has order at least $m(T)$.\n\nThe resulting graph has $n=6p+10$ vertices. Theorem 4.21 gives the family-wide lower bound $\\eta(G_T)\\ge 3n/2$. The general Sidon-set construction in Section 2.1 gives the upper bound $\\eta(G_T)\\le q^2$ for any odd prime $q\\ge n$. For the one-vertex tree, $H=G_{K_1}$ has $\\eta(H)=36$ by Theorem 5.1, with the order-$36$ host supplied by Theorem 4.22.",
+          "title": "Minimum abelian Cayley host order for the cubic graphs built from subcubic trees",
+          "value": "An exact rule would determine how the least size of a finite abelian Cayley host depends on the tree used to build this family of cubic graphs without perfect matchings."
+        },
+        "zh": {
+          "statement": "对命题 4.19 中的每棵树 $T$，确定最小阿贝尔凯莱宿主阶 $\\eta(G_T)$。请给出由 $T$ 求出整数 $m(T)$ 的明确公式或精确算法。对每棵满足条件的树，证明存在阶为 $m(T)$ 的有限阿贝尔凯莱图，以 $G_T$ 为诱导子图，并证明 $G_T$ 的每个有限阿贝尔凯莱宿主的阶都至少为 $m(T)$。\n\n所构造的图有 $n=6p+10$ 个顶点。定理 4.21 对整个图族给出下界 $\\eta(G_T)\\ge 3n/2$。第 2.1 节的一般西顿集构造给出上界 $\\eta(G_T)\\le q^2$，其中 $q$ 是任意满足 $q\\ge n$ 的奇素数。对单顶点树，定理 5.1 给出 $H=G_{K_1}$ 的精确值 $\\eta(H)=36$，其中阶为 $36$ 的宿主由定理 4.22 构造。",
+          "title": "由最大度数至多为三的树构造的三正则图的最小阿贝尔凯莱宿主阶",
+          "value": "精确求值规则将确定这族没有完美匹配的三正则图的最小阿贝尔凯莱宿主阶如何随构造所用的树而变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rigobert Fokam Souop",
+          "Laurent Bitjoka"
+        ],
+        "locator": "Section Eight, Problem One, the minimum host order clause in the second sentence. 第八节问题一第二句中关于该图族最小宿主阶的子问。",
+        "path": "README.md",
+        "prior_credit": "Fokam Souop and Bitjoka establish the family-wide lower bound in Theorem Four dot Twenty-One and report the checked SAT exclusion for the one-vertex case in Theorem Five dot One. Theorem Four dot Twenty-Two supplies an explicit host of minimum order for that case. Section Two, subsection One recalls the general upper bound from the Sidon-set construction of Babai and Sós.",
+        "revision": "f7028086a634d8e55275c7d24cae5e122a48fdc1",
+        "sha256": "14838ff87212d5053a58a7b806a88cff15cc3411a7fd824667c4ca4d92b8806a"
+      },
+      "state": "preparing",
+      "target_digest": "f35fab643822c32c865d80a8d65d327a451177cc78ddb64de521208e65bb540a"
+    }
+  }
 }
