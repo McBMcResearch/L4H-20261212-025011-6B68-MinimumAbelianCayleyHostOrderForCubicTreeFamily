@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-vertex tree is allowed. The positivity antecedent removes the empty graph, and degrees equal to three are permitted.",
+      "clause": "admissible-trees",
+      "conclusion": "These implications attach both extremal claims to the same admissible tree.",
+      "definitions": "The finite type Fin p represents all tree vertices. Mathlib treehood gives connectedness and acyclicity, and the number of neighbors is the degree.",
+      "dependencies": "Only Mathlib simple graphs, treehood, the finite index type and natural cardinality are used in this domain clause.",
+      "hypotheses": "The positive count, tree condition and individual degree cap express precisely the nonempty finite subcubic input in the construction paragraph.",
+      "nonvacuity": "The singleton tree and nonempty paths give instances of the quantified hypotheses.",
+      "quantifiers": "The conclusion applies to every natural vertex count and every simple graph on its labelled vertex set that satisfies the three antecedents.",
+      "scope_and_credit": "This is the domain of the graph construction immediately before Proposition Four dot Nineteen in the authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The removed edge is absent in both orders. Each edge incident to the new vertex is present in both orders, and diagonal pairs have no edge.",
+      "clause": "subdivided-complete-graph",
+      "conclusion": "The adjacency rule produces exactly the seven edges of the five-vertex block used in the source construction.",
+      "definitions": "The four old vertices induce all complete-graph edges except the pair zero and one. Vertex four has precisely those two vertices as block neighbors.",
+      "dependencies": "The definition uses the five-element index type and elementary comparisons between its indices.",
+      "hypotheses": "Definition Four dot One subdivides one complete-graph edge exactly once. Relabelling its two endpoints as zero and one preserves the block.",
+      "nonvacuity": "For instance, the new vertex is adjacent to both ends of the subdivided edge.",
+      "quantifiers": "The same adjacency rule applies to every pair of labels in every block.",
+      "scope_and_credit": "The block is the graph in Definition Four dot One of the same paper, with numeric vertex labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex of degree three has no copy indices. The only vertex of the singleton tree has all three indices.",
+      "clause": "copy-count-and-disjointness",
+      "conclusion": "The vertex type creates the exact number of copies at each owner and gives different copies disjoint vertex sets.",
+      "definitions": "An attachment index pairs the owner vertex with a local copy number. The sum places the tree vertices apart from every copy vertex.",
+      "dependencies": "The attachment count uses the cardinality of the simple graph neighbor set, and the vertex domain uses the corresponding finite sum.",
+      "hypotheses": "The input degree bound makes natural subtraction agree with the number of copies prescribed at each tree vertex.",
+      "nonvacuity": "Every tree contributes its original vertex set and the one-vertex instance adds three blocks of five vertices.",
+      "quantifiers": "Every tree vertex has its own set of copy indices, and every such index has the five block labels.",
+      "scope_and_credit": "The copy count and disjointness come from the construction immediately before Proposition Four dot Nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Different copies at the same owner still have different full indices, so their vertices have no direct edge between the copies.",
+      "clause": "family-adjacency",
+      "conclusion": "The cases keep all tree and within-copy adjacencies and include each attachment edge in both orientations.",
+      "definitions": "The owner is the first component of the attachment index. The second component of a block vertex is its local label, with four the subdivision vertex.",
+      "dependencies": "The case distinction uses the vertex sum type and the previously defined block adjacency.",
+      "hypotheses": "The only prescribed interpart edge joins the owner to its own copy at the subdivision vertex.",
+      "nonvacuity": "Every copy has an edge back to the tree, including each of the three copies of the one-vertex example.",
+      "quantifiers": "The four cases exhaust all ordered pairs of tree and block vertices.",
+      "scope_and_credit": "The graph relation implements the construction paragraph and supplies the graph used by Proposition Four dot Nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An involution may belong to the connection set, and the definition allows the set to generate a proper subgroup.",
+      "clause": "finite-host",
+      "conclusion": "The cardinality equation counts all elements of the host group, regardless of which are used by the embedded graph.",
+      "definitions": "The additive commutative group gives the host vertex type and subtraction. Its natural cardinality is the host order.",
+      "dependencies": "The clause uses Mathlib additive commutative groups, finite cardinality and sets.",
+      "hypotheses": "Finiteness, exclusion of the identity and invariance under negation implement the connection-set conventions of Section Two.",
+      "nonvacuity": "The paper’s general Sidon construction supplies a finite abelian host for each graph in this family.",
+      "quantifiers": "For each proposed host order the witness may choose any finite abelian group, a connection set, and a labelling.",
+      "scope_and_credit": "Section Two, subsection One and Definition Two dot One supply these host conventions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean clause also checks equal pairs. They are nonadjacent and have difference zero, which the connection-set condition excludes.",
+      "clause": "induced-embedding",
+      "conclusion": "Both implications hold, so graph edges and graph nonedges are both respected by the labelling.",
+      "definitions": "A function embedding provides exactly injectivity of the labelling. The biconditional expresses the induced Cayley adjacency rule.",
+      "dependencies": "The clause uses subtraction, the graph adjacency relation, and the injective-function type from Mathlib.",
+      "hypotheses": "The relation on the left is the explicitly constructed graph relation, and the term on the right is the ordered label difference in the host group.",
+      "nonvacuity": "The general host construction in Section Two uses an injective labelling with the edge and nonedge differences separated.",
+      "quantifiers": "The same injective labelling is used for every pair of vertices in the constructed graph.",
+      "scope_and_credit": "This is the induced embedding of Definition Two dot One, whose order is the statistic asked for in Problem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton input is covered by the same condition and the source exhibits its order-thirty-six host in Theorem Four dot Twenty-Two.",
+      "clause": "order-attainment",
+      "conclusion": "The first conjunct requires an attained order for every input, which anchors the candidate in the actual set of possible host orders.",
+      "definitions": "The expression order p T supplies the candidate natural order and the host predicate expresses existence of the induced embedding at that order.",
+      "dependencies": "The predicate binds the group, connection set and labelling together and checks that their host order equals the candidate.",
+      "hypotheses": "The host is required at the value of the rule for every tree satisfying the positivity, treehood and degree hypotheses.",
+      "nonvacuity": "Attainment supplies a concrete host witness inside the proposition and prevents the universal inequality alone from certifying a value.",
+      "quantifiers": "A single rule is chosen for all inputs, and for each admissible tree the host witness may depend on that tree.",
+      "scope_and_credit": "Attainment is one part of identifying the least order in the second sentence of Problem One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Larger feasible orders satisfy the comparison, and equality is allowed at an optimal host. The claim also includes the singleton input with known optimum thirty-six.",
+      "clause": "exact-minimum",
+      "conclusion": "The order from the rule is attained and lies below or equal to every feasible order. These conditions specify the exact value for each input. The written solution supplies the formula or evaluating procedure.",
+      "definitions": "The proposed value is the natural number returned for the input, and host orders are the cardinalities of the admissible finite groups.",
+      "dependencies": "The frozen proposition uses the preceding definitions and plain function existence to verify the extremal property. The manuscript requires the accompanying solution to show how the function is evaluated.",
+      "hypotheses": "The same predicate tests both attainment and the comparison domain. Each tested host has the group, connection set and induced embedding specified in the source.",
+      "nonvacuity": "The first conjunct makes the family of feasible orders nonempty at the candidate. The upper bound and singleton construction are paper evidence for actual hosts.",
+      "quantifiers": "The candidate rule is quantified once over all labelled input trees. The comparison is universal over host orders for each fixed admissible tree.",
+      "scope_and_credit": "The clause belongs to Fokam Souop and Bitjoka. The family bounds and computed singleton value are prior context for the family problem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ff84eae2bb2ac1d1ea4ef0672681ee51d8065dfee74751a614a74e2a81f605e0",
+  "repository": "lean4human/L4H-20261212-025011-6B68-MinimumAbelianCayleyHostOrderForCubicTreeFamily",
+  "reviewer_operation": "site-review-KHc0Z2m_JeUKXZ5UtF0tgstDu6Ny3VjHnxszj03Nrt0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited order clause is independently stated in the second sentence of Section Eight, Problem One. Definition Four dot One and the paragraph before Proposition Four dot Nineteen fix the block, tree domain, copy count and edges. Section Two fixes the host and induced-embedding conventions. The frozen target covers both extremal obligations for the same candidate rule on every admissible tree. The manuscript requires the answer to give an explicit formula or exact procedure, while the target verifies attainment and the universal lower bound for the candidate. The vertex count, general bounds and singleton value are established context. Minimum host degree and the structural explanation for the singleton value have their own questions in the paper.",
+  "source_digest": "14838ff87212d5053a58a7b806a88cff15cc3411a7fd824667c4ca4d92b8806a",
+  "target_id": "proposition"
+}
