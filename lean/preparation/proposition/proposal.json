@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $T$ be a finite tree on $p\\ge 1$ vertices with maximum degree $\\Delta(T)\\le 3$.",
+      "id": "admissible-trees",
+      "lean_fragment": "∀ (p : ℕ) (T : SimpleGraph (Fin p)),\n      0 < p → T.IsTree → (∀ x : Fin p, Nat.card (T.neighborSet x) ≤ 3) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $J$ be the graph obtained by subdividing one edge of $K_4$ once.",
+      "id": "subdivided-complete-graph",
+      "lean_fragment": "def TreeFamilyBlockAdj (a b : Fin 5) : Prop :=\n  (a < 4 ∧ b < 4 ∧ a ≠ b ∧ ¬ ((a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0))) ∨\n    (a = 4 ∧ (b = 0 ∨ b = 1)) ∨\n    (b = 4 ∧ (a = 0 ∨ a = 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each vertex $x$ of $T$, attach exactly $3-d_T(x)$ fresh, pairwise disjoint copies of $J$.",
+      "id": "copy-count-and-disjointness",
+      "lean_fragment": "abbrev TreeFamilyAttachment {p : ℕ} (T : SimpleGraph (Fin p)) : Type :=\n  Σ x : Fin p, Fin (3 - Nat.card (T.neighborSet x))\n\nabbrev TreeFamilyVertex {p : ℕ} (T : SimpleGraph (Fin p)) : Type :=\n  Fin p ⊕ (TreeFamilyAttachment T × Fin 5)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Join each copy to $x$ by one edge incident to its subdivision vertex. Retain all edges of $T$ and of the copies of $J$, and use precisely the specified attachment edges between these parts.",
+      "id": "family-adjacency",
+      "lean_fragment": "  | .inl x, .inl y => T.Adj x y\n  | .inl x, .inr b => x = b.1.1 ∧ b.2 = 4\n  | .inr a, .inl y => a.1.1 = y ∧ a.2 = 4\n  | .inr a, .inr b => a.1 = b.1 ∧ TreeFamilyBlockAdj a.2 b.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An admissible host is $\\operatorname{Cay}(\\Gamma,S)$, where $\\Gamma$ is a finite abelian group, $S\\subseteq\\Gamma\\setminus\\{0\\}$ and $S=-S$. Its order is $|\\Gamma|$.",
+      "id": "finite-host",
+      "lean_fragment": "  ∃ (Γ : Type) (groupLaw : AddCommGroup Γ),\n    letI : AddCommGroup Γ := groupLaw\n    Finite Γ ∧ Nat.card Γ = N ∧\n      ∃ (S : Set Γ) (label : TreeFamilyVertex T ↪ Γ),\n        (0 : Γ) ∉ S ∧ (∀ s : Γ, s ∈ S ↔ -s ∈ S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An induced embedding is an injection $\\lambda\\colon V(G_T)\\to\\Gamma$ such that for all distinct $u,v\\in V(G_T)$, adjacency of $u,v$ is equivalent to $\\lambda(u)-\\lambda(v)\\in S$.",
+      "id": "induced-embedding",
+      "lean_fragment": "      ∃ (S : Set Γ) (label : TreeFamilyVertex T ↪ Γ),\n        (0 : Γ) ∉ S ∧ (∀ s : Γ, s ∈ S ↔ -s ∈ S) ∧\n          ∀ u v : TreeFamilyVertex T, TreeFamilyAdj T u v ↔ label u - label v ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each admissible $T$, show that some finite abelian Cayley host of order $m(T)$ contains $G_T$ as an induced subgraph,",
+      "id": "order-attainment",
+      "lean_fragment": "    ∀ (p : ℕ) (T : SimpleGraph (Fin p)),\n      0 < p → T.IsTree → (∀ x : Fin p, Nat.card (T.neighborSet x) ≤ 3) →\n      TreeFamilyHasHostOrder T (order p T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the minimum abelian Cayley host order $\\eta(G_T)$ for every tree $T$ in Proposition 4.19. Give an explicit formula or an exact procedure that yields an integer $m(T)$ from $T$. For each admissible $T$, show that some finite abelian Cayley host of order $m(T)$ contains $G_T$ as an induced subgraph, and that every finite abelian Cayley host of $G_T$ has order at least $m(T)$.",
+      "id": "exact-minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ order : (p : ℕ) → SimpleGraph (Fin p) → ℕ,\n    ∀ (p : ℕ) (T : SimpleGraph (Fin p)),\n      0 < p → T.IsTree → (∀ x : Fin p, Nat.card (T.neighborSet x) ≤ 3) →\n      TreeFamilyHasHostOrder T (order p T) ∧\n        ∀ N : ℕ, TreeFamilyHasHostOrder T N → order p T ≤ N",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f7028086a634d8e55275c7d24cae5e122a48fdc1",
+  "reading": {
+    "en": {
+      "contribution": "Give a formula or an exact procedure for the minimum order on every admissible tree. Prove that the resulting order supports an induced embedding and bounds the order of every admissible host from below.",
+      "credit": "Rigobert Fokam Souop and Laurent Bitjoka pose the order question and give the family lower bound. They construct a host of order thirty-six and report the certificate-checked proof of optimality for the single-vertex tree. The general upper bound uses the Sidon construction credited to László Babai and Vera T. Sós.",
+      "motivation": "The paper constructs cubic graphs without perfect matchings from finite trees of maximum degree at most three. Finding their least abelian Cayley host orders would determine how the required host size varies with the input tree.",
+      "statement": "Determine the minimum abelian Cayley host order $\\eta(G_T)$ for every tree $T$ in Proposition 4.19. Give an explicit formula or an exact procedure that yields an integer $m(T)$ from $T$. For each admissible $T$, show that some finite abelian Cayley host of order $m(T)$ contains $G_T$ as an induced subgraph, and that every finite abelian Cayley host of $G_T$ has order at least $m(T)$.\n\nThe resulting graph has $n=6p+10$ vertices. Theorem 4.21 gives the family-wide lower bound $\\eta(G_T)\\ge 3n/2$. The general Sidon-set construction in Section 2.1 gives the upper bound $\\eta(G_T)\\le q^2$ for any odd prime $q\\ge n$. For the one-vertex tree, $H=G_{K_1}$ has $\\eta(H)=36$ by Theorem 5.1, with the order-$36$ host supplied by Theorem 4.22.",
+      "title": "Minimum abelian Cayley host order for the cubic graphs built from subcubic trees"
+    },
+    "zh": {
+      "contribution": "给出适用于每棵许可树的最小宿主阶公式或精确算法。证明所得阶数有诱导嵌入实现，并且是所有许可宿主阶数的下界。",
+      "credit": "Rigobert Fokam Souop 和 Laurent Bitjoka 提出宿主阶子问并给出全族下界。他们为单顶点树构造三十六阶宿主，并报告经过证书核验的最优性证明。通用上界用到 László Babai 和 Vera T. Sós 的西顿集构造。",
+      "motivation": "论文用最大度数至多为三的有限树构造了一族没有完美匹配的三正则图。确定最小阿贝尔凯莱宿主阶可以说明宿主所需的最小大小如何随输入树变化。",
+      "statement": "对命题 4.19 中的每棵树 $T$，确定最小阿贝尔凯莱宿主阶 $\\eta(G_T)$。请给出由 $T$ 求出整数 $m(T)$ 的明确公式或精确算法。对每棵满足条件的树，证明存在阶为 $m(T)$ 的有限阿贝尔凯莱图，以 $G_T$ 为诱导子图，并证明 $G_T$ 的每个有限阿贝尔凯莱宿主的阶都至少为 $m(T)$。\n\n所构造的图有 $n=6p+10$ 个顶点。定理 4.21 对整个图族给出下界 $\\eta(G_T)\\ge 3n/2$。第 2.1 节的一般西顿集构造给出上界 $\\eta(G_T)\\le q^2$，其中 $q$ 是任意满足 $q\\ge n$ 的奇素数。对单顶点树，定理 5.1 给出 $H=G_{K_1}$ 的精确值 $\\eta(H)=36$，其中阶为 $36$ 的宿主由定理 4.22 构造。",
+      "title": "由最大度数至多为三的树构造的三正则图的最小阿贝尔凯莱宿主阶"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-025011-6B68-MinimumAbelianCayleyHostOrderForCubicTreeFamily",
+  "review_scope": {
+    "boundary_cases": "The one-vertex tree is permitted and contributes three attached copies. A trivalent tree vertex contributes zero copies. The empty tree is excluded by the explicit positivity assumption.",
+    "correspondence": {
+      "conclusion": "The proposed rule assigns an attained host order to every admissible tree. Every host order for the same tree is at least that value.",
+      "correspondence": "The Lean proposition checks the two extremal properties of the answer rule for each input. The manuscript also asks the written solution to exhibit an explicit formula or exact procedure that evaluates the rule from the tree.",
+      "definitions": "The sum type contains the vertices of the tree and a five-vertex copy for each attachment index. The host predicate uses a finite additive abelian group, a symmetric connection set avoiding zero, and an injective induced labelling.",
+      "hypotheses": "The input is a finite nonempty simple tree with every vertex degree at most three. The graph uses precisely the prescribed copies and attachment edges, and the host group and label satisfy the conditions of Definition Two dot One.",
+      "reviewer": "site-review-KHc0Z2m_JeUKXZ5UtF0tgstDu6Ny3VjHnxszj03Nrt0",
+      "scope": "The chosen clause is the family order question of Fokam Souop and Bitjoka. The paper separately asks for minimum degree and, in Problem Two, for a structural explanation of the known order in the one-vertex case.",
+      "source_statement": "Section Eight, Problem One, second sentence of arXiv version one asks for the least abelian Cayley host order and least host degree for the family of Proposition Four dot Nineteen. This target takes the explicitly asked order clause."
+    },
+    "dependencies": "The target imports Mathlib for simple graphs, trees, finite cardinalities, embeddings and additive commutative groups. The vertex, adjacency and host predicates are defined in the target. The paper bounds and the single known value appear as context in the manuscript.",
+    "domains": "For each positive number of vertices, all simple trees on that many labelled vertices are covered. Each abstract finite tree has such a labelling. All finite abelian groups can be represented in the universe used for the host vertex type.",
+    "nonvacuity": "Admissible trees include the one-vertex tree, and the general Sidon upper bound supplies some finite host for every graph under consideration. The attainment conjunct requires a host at the actual proposed value for each tree.",
+    "preparer": "site-publication-f7028086a634d8e55275c7d24cae5e122a48fdc1",
+    "reviewer": "site-review-KHc0Z2m_JeUKXZ5UtF0tgstDu6Ny3VjHnxszj03Nrt0",
+    "source_sha256": "14838ff87212d5053a58a7b806a88cff15cc3411a7fd824667c4ca4d92b8806a",
+    "target_digest": "f35fab643822c32c865d80a8d65d327a451177cc78ddb64de521208e65bb540a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rigobert Fokam Souop",
+      "Laurent Bitjoka"
+    ],
+    "locator": "Section Eight, Problem One, the minimum host order clause in the second sentence. 第八节问题一第二句中关于该图族最小宿主阶的子问。",
+    "path": "README.md",
+    "prior_credit": "Fokam Souop and Bitjoka establish the family-wide lower bound in Theorem Four dot Twenty-One and report the checked SAT exclusion for the one-vertex case in Theorem Five dot One. Theorem Four dot Twenty-Two supplies an explicit host of minimum order for that case. Section Two, subsection One recalls the general upper bound from the Sidon-set construction of Babai and Sós.",
+    "revision": "f7028086a634d8e55275c7d24cae5e122a48fdc1",
+    "sha256": "14838ff87212d5053a58a7b806a88cff15cc3411a7fd824667c4ca4d92b8806a"
+  },
+  "source_digest": "14838ff87212d5053a58a7b806a88cff15cc3411a7fd824667c4ca4d92b8806a",
+  "sources": {
+    "README.md": {
+      "sha256": "14838ff87212d5053a58a7b806a88cff15cc3411a7fd824667c4ca4d92b8806a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev TreeFamilyAttachment {p : ℕ} (T : SimpleGraph (Fin p)) : Type :=\n  Σ x : Fin p, Fin (3 - Nat.card (T.neighborSet x))\n\nabbrev TreeFamilyVertex {p : ℕ} (T : SimpleGraph (Fin p)) : Type :=\n  Fin p ⊕ (TreeFamilyAttachment T × Fin 5)\n\n-- The edge between 0 and 1 in the complete graph is subdivided at 4.\ndef TreeFamilyBlockAdj (a b : Fin 5) : Prop :=\n  (a < 4 ∧ b < 4 ∧ a ≠ b ∧ ¬ ((a = 0 ∧ b = 1) ∨ (a = 1 ∧ b = 0))) ∨\n    (a = 4 ∧ (b = 0 ∨ b = 1)) ∨\n    (b = 4 ∧ (a = 0 ∨ a = 1))\n\ndef TreeFamilyAdj {p : ℕ} (T : SimpleGraph (Fin p)) :\n    TreeFamilyVertex T → TreeFamilyVertex T → Prop\n  | .inl x, .inl y => T.Adj x y\n  | .inl x, .inr b => x = b.1.1 ∧ b.2 = 4\n  | .inr a, .inl y => a.1.1 = y ∧ a.2 = 4\n  | .inr a, .inr b => a.1 = b.1 ∧ TreeFamilyBlockAdj a.2 b.2\n\ndef TreeFamilyHasHostOrder {p : ℕ} (T : SimpleGraph (Fin p)) (N : ℕ) : Prop :=\n  ∃ (Γ : Type) (groupLaw : AddCommGroup Γ),\n    letI : AddCommGroup Γ := groupLaw\n    Finite Γ ∧ Nat.card Γ = N ∧\n      ∃ (S : Set Γ) (label : TreeFamilyVertex T ↪ Γ),\n        (0 : Γ) ∉ S ∧ (∀ s : Γ, s ∈ S ↔ -s ∈ S) ∧\n          ∀ u v : TreeFamilyVertex T, TreeFamilyAdj T u v ↔ label u - label v ∈ S\n\ndef wishpool_target_prop : Prop :=\n  ∃ order : (p : ℕ) → SimpleGraph (Fin p) → ℕ,\n    ∀ (p : ℕ) (T : SimpleGraph (Fin p)),\n      0 < p → T.IsTree → (∀ x : Fin p, Nat.card (T.neighborSet x) ≤ 3) →\n      TreeFamilyHasHostOrder T (order p T) ∧\n        ∀ N : ℕ, TreeFamilyHasHostOrder T N → order p T ≤ N\n",
+    "state": "preparing",
+    "target_digest": "f35fab643822c32c865d80a8d65d327a451177cc78ddb64de521208e65bb540a"
+  },
+  "target_id": "proposition"
+}
