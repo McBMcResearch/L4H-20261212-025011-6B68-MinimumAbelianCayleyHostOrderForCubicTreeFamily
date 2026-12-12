@@ -24,6 +24,30 @@
           "value": "精确求值规则将确定这族没有完美匹配的三正则图的最小阿贝尔凯莱宿主阶如何随构造所用的树而变化。"
         }
       },
+      "review": {
+        "boundary_cases": "The one-vertex tree is permitted and contributes three attached copies. A trivalent tree vertex contributes zero copies. The empty tree is excluded by the explicit positivity assumption.",
+        "correspondence": {
+          "conclusion": "The proposed rule assigns an attained host order to every admissible tree. Every host order for the same tree is at least that value.",
+          "correspondence": "The Lean proposition checks the two extremal properties of the answer rule for each input. The manuscript also asks the written solution to exhibit an explicit formula or exact procedure that evaluates the rule from the tree.",
+          "definitions": "The sum type contains the vertices of the tree and a five-vertex copy for each attachment index. The host predicate uses a finite additive abelian group, a symmetric connection set avoiding zero, and an injective induced labelling.",
+          "hypotheses": "The input is a finite nonempty simple tree with every vertex degree at most three. The graph uses precisely the prescribed copies and attachment edges, and the host group and label satisfy the conditions of Definition Two dot One.",
+          "reviewer": "site-review-KHc0Z2m_JeUKXZ5UtF0tgstDu6Ny3VjHnxszj03Nrt0",
+          "scope": "The chosen clause is the family order question of Fokam Souop and Bitjoka. The paper separately asks for minimum degree and, in Problem Two, for a structural explanation of the known order in the one-vertex case.",
+          "source_statement": "Section Eight, Problem One, second sentence of arXiv version one asks for the least abelian Cayley host order and least host degree for the family of Proposition Four dot Nineteen. This target takes the explicitly asked order clause."
+        },
+        "dependencies": "The target imports Mathlib for simple graphs, trees, finite cardinalities, embeddings and additive commutative groups. The vertex, adjacency and host predicates are defined in the target. The paper bounds and the single known value appear as context in the manuscript.",
+        "domains": "For each positive number of vertices, all simple trees on that many labelled vertices are covered. Each abstract finite tree has such a labelling. All finite abelian groups can be represented in the universe used for the host vertex type.",
+        "evidence": {
+          "audit_sha256": "4406e6ac30342048e9c07af68e68b96b26e718580d868307683582c755496413",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ff84eae2bb2ac1d1ea4ef0672681ee51d8065dfee74751a614a74e2a81f605e0"
+        },
+        "nonvacuity": "Admissible trees include the one-vertex tree, and the general Sidon upper bound supplies some finite host for every graph under consideration. The attainment conjunct requires a host at the actual proposed value for each tree.",
+        "preparer": "site-publication-f7028086a634d8e55275c7d24cae5e122a48fdc1",
+        "reviewer": "site-review-KHc0Z2m_JeUKXZ5UtF0tgstDu6Ny3VjHnxszj03Nrt0",
+        "source_sha256": "14838ff87212d5053a58a7b806a88cff15cc3411a7fd824667c4ca4d92b8806a",
+        "target_digest": "f35fab643822c32c865d80a8d65d327a451177cc78ddb64de521208e65bb540a"
+      },
       "source": {
         "authors": [
           "Rigobert Fokam Souop",
@@ -35,7 +59,7 @@
         "revision": "f7028086a634d8e55275c7d24cae5e122a48fdc1",
         "sha256": "14838ff87212d5053a58a7b806a88cff15cc3411a7fd824667c4ca4d92b8806a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f35fab643822c32c865d80a8d65d327a451177cc78ddb64de521208e65bb540a"
     }
   }
